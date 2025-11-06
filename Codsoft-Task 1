@@ -1,0 +1,54 @@
+
+//NUMBER GAME PROGRAM TO GUESS THE NUMBER WHICH IS INPUTED BY USER
+
+
+import java.util.*;
+class trick
+{
+    public static void main(String args[])
+    {
+        Scanner in =new Scanner(System.in);
+        Random ra=new Random();
+        int total=0;
+        String playagain;
+        System.out.println("Welcome to the number guessing game");
+        do
+        {
+            int number=ra.nextInt(100)+1;
+            int attempt=0;
+            int max=7;
+            boolean guess=false;
+            System.out.println("I'm thinking of a number between 1 and 100");
+            System.out.println("you have "+max+" attempts to guess it!");
+            while(attempt<max && !guess)
+            {
+                System.out.print("Enter your guess: ");
+                int think=in.nextInt();
+                attempt++;
+                if(think==number)
+                {
+                    System.out.println("congratulations!you guessed the number in "+attempt+" attempts!");
+                    guess=true;
+                    total+=(max-attempt+1)*10;
+                }
+                else if(think<number)
+                {
+                    System.out.println("too low!try again.");
+                }
+                else
+                {
+                    System.out.println("too high ! try again.");
+                }
+            }
+            if(!guess)
+            {
+                System.out.println("out of attempts! the correct number was "+number);
+            }
+            System.out.print("do you want to play another round?(yes/no):");
+            playagain=in.next();
+        }while(playagain.equalsIgnoreCase("yes"));
+        System.out.println("Game over!your total score is :"+total);
+        System.out.println("Thanks for playing");
+        in.close();
+    }
+}

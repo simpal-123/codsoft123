@@ -1,0 +1,38 @@
+//STUDENT GRADE CALCULATOR
+
+import java.util.Scanner;
+class calculator
+{
+    public static void main(String args[])
+    {
+        double m1,m2,m3,m4,m5,m6,sum,avgmarks;
+        Scanner in = new Scanner(System.in);
+        System.out.println("Enter the marks of Mathematics");
+        m1=in.nextDouble();
+        System.out.println("Enter the marks of Physics");
+        m2=in.nextDouble();
+        System.out.println("Enter the marks of Chemistry");
+        m3=in.nextDouble();
+        System.out.println("Enter the marks of Computer science");
+        m4=in.nextDouble();
+        System.out.println("Enter the marks of Biology");
+        m5=in.nextDouble();
+        System.out.println("Enter the marks of English");
+        m6=in.nextDouble();
+        sum=m1+m2+m3+m4+m5+m6;
+        System.out.println("total marks are "+sum);
+        avgmarks=sum/6.0;
+        System.out.println("Average percentage is "+avgmarks);
+        if(avgmarks>=90)
+           System.out.println("Grade A");
+        else if(avgmarks>=80 && avgmarks<90)
+           System.out.println("Grade B");
+        else if(avgmarks>=70 && avgmarks<80)
+           System.out.println("Grade C");
+        else if(avgmarks>=60 && avgmarks<70)
+           System.out.println("Grade D");
+        else
+           System.out.println("Grade E");
+        
+    }
+}

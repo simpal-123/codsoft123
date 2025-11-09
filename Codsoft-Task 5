@@ -1,0 +1,200 @@
+//STUDENT MANAGEMENT SYSTEM
+
+
+---------------------------------------------------
+//Stusent
+----------------------------------------------------
+import java.io.Serializable;
+
+public class Student implements Serializable {
+    private String name;
+    private String rollNumber;
+    private String grade;
+
+    public Student(String name, String rollNumber, String grade) {
+        this.name = name;
+        this.rollNumber = rollNumber;
+        this.grade = grade;
+    }
+
+    // Getters and setters
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+
+    public String getRollNumber() { return rollNumber; }
+    public void setRollNumber(String rollNumber) { this.rollNumber = rollNumber; }
+
+    public String getGrade() { return grade; }
+    public void setGrade(String grade) { this.grade = grade; }
+
+    @Override
+    public String toString() {
+        return "Name: " + name + ", Roll Number: " + rollNumber + ", Grade: " + grade;
+    }
+}
+
+
+------------------------------------------------------------------------------------------------------------------------------------------
+
+//student management system 
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+
+import java.io.*;
+import java.util.*;
+
+public class StudentManagementSystem {
+    private List<Student> students;
+    private static final String FILE_NAME = "students.dat";
+
+    public StudentManagementSystem() {
+        students = new ArrayList<>();
+        loadFromFile();
+    }
+
+    public void addStudent(Student student) {
+        if (findStudentByRoll(student.getRollNumber()) != null) {
+            System.out.println("❌ Roll number already exists!");
+            return;
+        }
+        students.add(student);
+        saveToFile();
+        System.out.println("✅ Student added successfully!");
+    }
+
+    public void removeStudent(String rollNumber) {
+        Student student = findStudentByRoll(rollNumber);
+        if (student != null) {
+            students.remove(student);
+            saveToFile();
+            System.out.println("✅ Student removed successfully!");
+        } else {
+            System.out.println("❌ Student not found!");
+        }
+    }
+
+    public void editStudent(String rollNumber, String newName, String newGrade) {
+        Student student = findStudentByRoll(rollNumber);
+        if (student != null) {
+            student.setName(newName);
+            student.setGrade(newGrade);
+            saveToFile();
+            System.out.println("✅ Student updated successfully!");
+        } else {
+            System.out.println("❌ Student not found!");
+        }
+    }
+
+    public void displayAllStudents() {
+        if (students.isEmpty()) {
+            System.out.println("⚠️ No students found!");
+            return;
+        }
+        students.forEach(System.out::println);
+    }
+
+    public void searchStudent(String rollNumber) {
+        Student student = findStudentByRoll(rollNumber);
+        if (student != null) {
+            System.out.println("✅ Student Found: " + student);
+        } else {
+            System.out.println("❌ Student not found!");
+        }
+    }
+
+    private Student findStudentByRoll(String rollNumber) {
+        for (Student s : students) {
+            if (s.getRollNumber().equalsIgnoreCase(rollNumber)) return s;
+        }
+        return null;
+    }
+
+    // Save data to file
+    private void saveToFile() {
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(FILE_NAME))) {
+            oos.writeObject(students);
+        } catch (IOException e) {
+            System.out.println("Error saving data: " + e.getMessage());
+        }
+    }
+
+    // Load data from file
+    @SuppressWarnings("unchecked")
+    private void loadFromFile() {
+        File file = new File(FILE_NAME);
+        if (!file.exists()) return;
+
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(file))) {
+            students = (List<Student>) ois.readObject();
+        } catch (Exception e) {
+            System.out.println("Error loading data: " + e.getMessage());
+        }
+    }
+}
+
+-------------------------------------------------------------------------------------------------
+//Main
+-------------------------------------------------------------------------------------------------
+
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        StudentManagementSystem sms = new StudentManagementSystem();
+        Scanner sc = new Scanner(System.in);
+        int choice;
+
+        do {
+            System.out.println("\n=== STUDENT MANAGEMENT SYSTEM ===");
+            System.out.println("1. Add Student");
+            System.out.println("2. Edit Student");
+            System.out.println("3. Remove Student");
+            System.out.println("4. Search Student");
+            System.out.println("5. Display All Students");
+            System.out.println("6. Exit");
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+            sc.nextLine(); // consume newline
+
+            switch (choice) {
+                case 1 -> {
+                    System.out.print("Enter Name: ");
+                    String name = sc.nextLine();
+                    System.out.print("Enter Roll Number: ");
+                    String roll = sc.nextLine();
+                    System.out.print("Enter Grade: ");
+                    String grade = sc.nextLine();
+
+                    if (name.isEmpty() || roll.isEmpty() || grade.isEmpty()) {
+                        System.out.println("❌ All fields are required!");
+                        break;
+                    }
+                    sms.addStudent(new Student(name, roll, grade));
+                }
+                case 2 -> {
+                    System.out.print("Enter Roll Number to Edit: ");
+                    String roll = sc.nextLine();
+                    System.out.print("Enter New Name: ");
+                    String name = sc.nextLine();
+                    System.out.print("Enter New Grade: ");
+                    String grade = sc.nextLine();
+                    sms.editStudent(roll, name, grade);
+                }
+                case 3 -> {
+                    System.out.print("Enter Roll Number to Remove: ");
+                    String roll = sc.nextLine();
+                    sms.removeStudent(roll);
+                }
+                case 4 -> {
+                    System.out.print("Enter Roll Number to Search: ");
+                    String roll = sc.nextLine();
+                    sms.searchStudent(roll);
+                }
+                case 5 -> sms.displayAllStudents();
+                case 6 -> System.out.println("👋 Exiting... Goodbye!");
+                default -> System.out.println("❌ Invalid choice!");
+            }
+        } while (choice != 6);
+    }
+}
